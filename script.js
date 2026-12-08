@@ -25,7 +25,7 @@ function match(p) {
 function card(p) {
   const v = p.verdict === "cool" ? "COOL" : "DASAI";
   return `<button class="card" data-id="${p.id}">
-    <div class="ph"><img loading="lazy" src="images/thumb/${p.id}.jpg" alt="${p.title}"></div>
+    <div class="ph"><img loading="lazy" src="${p.id}.jpg" alt="${p.title}"></div>
     <span class="badge ${p.verdict}">${v}</span>
     <div class="cap"><span>${p.title}</span><small>${TYPES[p.type].name.replace(/（.*）/, "")}</small></div>
   </button>`;
@@ -60,7 +60,7 @@ function renderTime(list) {
     rows[r] = p.hour;
     const left = ((p.hour + 0.5) / 24) * 100;
     return `<button class="dot ${p.verdict}" data-id="${p.id}" title="${p.hour}時台｜${p.title}"
-      style="left:${left}%;top:${r * 46 + 20}px;margin-top:0"><img src="images/thumb/${p.id}.jpg" alt=""></button>`;
+      style="left:${left}%;top:${r * 46 + 20}px;margin-top:0"><img src="${p.id}.jpg" alt=""></button>`;
   }).join("");
   const h = Math.max(1, rows.length) * 46 + 30;
   const clock = `<div class="clock">
@@ -127,7 +127,7 @@ function renderTags() {
 // ---------- 拡大表示 ----------
 function openPhoto(id) {
   const p = byId[id]; if (!p) return;
-  $("#lbImg").src = `images/full/${p.id}.jpg`;
+  $("#lbImg").src = `${p.id}.jpg`;
   $("#lbImg").alt = p.title;
   const t = TYPES[p.type];
   $("#lbInfo").innerHTML = `
