@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逆光アーカイブ｜なぜ逆光はカッコよく感じるのか？</title>
+  <meta name="claude:search" content="逆光写真のアーカイブサイト。写真を光の役割ごとに分類し、撮影時間帯のタイムラインや、かっこいい写真とダサい写真の比較で見られる。キーワード検索とタグで絞り込める、暗い背景の写真ギャラリー。">
+  <meta name="description" content="自分で撮った逆光写真を分類・比較して、なぜ逆光はカッコよく感じるのかを探るアーカイブ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 表紙（ヒーロー） ===== -->
+  <header class="cover">
+    <img class="cover-img" src="images/full/hand-sun.jpg" alt="手のひらで太陽を隠す人物">
+    <div class="cover-top">
+      <p class="issue"><span>Issue 01</span><span>Winter 2026</span></p>
+      <h1 class="masthead">CONTRE-JOUR</h1>
+      <p class="sub">逆光アーカイブ</p>
+    </div>
+    <div class="cover-bottom">
+      <p class="question">なぜ逆光はカッコよく感じるのか？</p>
+    </div>
+  </header>
+
+  <!-- ===== 巻頭（問いと答え） ===== -->
+  <section class="editor">
+    <p class="kicker">EDITOR'S LETTER</p>
+    <div class="editor-grid">
+      <p class="answer"><span>答え</span>逆光がカッコよく感じるのは、<br>① フレアが画面に空気をつくり、<br>② 光が画面に散りばめられ、<br>③ 被写体と光が重なって一本の線になるから。</p>
+      <div>
+        <p class="lead">自分で撮った逆光写真を「光の役割」で6つに分類し、カッコよく撮れた写真とダサくなった写真を並べて、この3つの答えを確かめるアーカイブです。分類・撮影時間帯・比較の3つのビューと、キーワード・タグ検索で見られます。</p>
+        <p class="stats" id="stats"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 検索バー（どのビューでも使える） ===== -->
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-row">
+      <input type="search" id="search" placeholder="キーワードで検索（例：煙、太陽、人物、光芒）" autocomplete="off">
+      <div class="verdict-filter" id="verdictFilter">
+        <button data-v="all" class="on">すべて</button>
+        <button data-v="cool">かっこいい</button>
+        <button data-v="dasai">ダサい</button>
+      </div>
+    </div>
+    <div class="tags" id="tagList"></div>
+    <nav class="views" id="viewNav">
+      <button data-view="type" class="on">分類で見る</button>
+      <button data-view="time">光源・時間帯で見る</button>
+      <button data-view="compare">比較で見る</button>
+      <button data-view="all">一覧</button>
+    </nav>
+  </div>
+
+  <main>
+    <p class="result" id="result"></p>
+    <section id="view-type" class="view"></section>
+    <section id="view-time" class="view" hidden></section>
+    <section id="view-compare" class="view" hidden></section>
+    <section id="view-all" class="view" hidden></section>
+  </main>
+
+  <!-- ===== 拡大表示 ===== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="閉じる">×</button>
+    <div class="lb-body">
+      <div class="lb-img"><img id="lbImg" alt=""></div>
+      <div class="lb-info" id="lbInfo"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="foot-mast">CONTRE-JOUR</p><p>逆光アーカイブ — 写真はすべて制作者本人の撮影です。</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
